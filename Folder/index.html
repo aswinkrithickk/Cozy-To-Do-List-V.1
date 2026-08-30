@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+</head>
+<body>
+
+  <div class="cat" id="cat" aria-hidden="true">
+    <svg viewBox="0 0 240 200" width="150" height="125">
+      <ellipse cx="130" cy="188" rx="80" ry="9" class="cat-shadow" />
+
+      <g class="cat-clickable" id="cat-pet-area">
+      <ellipse cx="150" cy="120" rx="95" ry="85" class="cat-hit-area" />
+
+      <g class="cat-tail">
+        <path d="M90,150 C55,152 38,112 60,85" class="cat-tail-path" />
+      </g>
+
+      <ellipse cx="105" cy="158" rx="24" ry="16" class="cat-haunch" />
+      <ellipse cx="140" cy="145" rx="55" ry="42" class="cat-body" />
+      <ellipse cx="146" cy="163" rx="27" ry="19" class="cat-belly" />
+
+      <circle cx="185" cy="90" r="36" class="cat-body" />
+
+      <path d="M160,66 L172,28 L186,68 Z" class="cat-body" />
+      <path d="M165,62 L173,40 L182,64 Z" class="cat-ear-inner" />
+      <g class="cat-ear-right">
+        <path d="M196,68 L211,27 L223,70 Z" class="cat-body" />
+        <path d="M201,63 L212,38 L219,65 Z" class="cat-ear-inner" />
+      </g>
+
+      <g class="cat-eye">
+        <ellipse cx="201" cy="86" rx="4.5" ry="6" class="cat-eye-shape" />
+      </g>
+
+      <path d="M213,97 L221,94 L216,102 Z" class="cat-ear-inner" />
+      <line x1="216" y1="98" x2="238" y2="92" class="cat-whisker" />
+      <line x1="216" y1="103" x2="238" y2="104" class="cat-whisker" />
+
+      <g class="cat-paw">
+        <ellipse cx="197" cy="177" rx="15" ry="11" class="cat-body" />
+      </g>
+      </g>
+
+      <g class="cat-yarn" id="yarn-area">
+        <circle cx="219" cy="184" r="24" class="yarn-hit-area" />
+        <circle cx="219" cy="184" r="13" class="cat-yarn-ball" />
+        <path d="M210,178 Q219,184 210,190" class="cat-yarn-line" />
+        <path d="M216,173 Q225,184 216,195" class="cat-yarn-line" />
+      </g>
+    </svg>
+  </div>
+
+  <main class="page">
+    <div class="tape"></div>
+
+    <div class="controls">
+      <button id="music-toggle" class="sticker-btn" title="Toggle background music">🎵</button>
+      <button id="sound-toggle" class="sticker-btn active" title="Toggle sound effects">🔔</button>
+    </div>
+
+    <div class="page-header">
+      <h1>Today's List</h1>
+      <div class="stamp" id="stamp">0/0<span>done</span></div>
+    </div>
+
+    <form id="todo-form">
+      <input
+        type="text"
+        id="todo-input"
+        placeholder="Jot something down..."
+        autocomplete="off"
+      />
+      <button type="submit">+ Add</button>
+    </form>
+
+    <ul id="todo-list">
+      <!-- Task items are added here by JavaScript -->
+    </ul>
+
+    <p id="empty-message">Nothing here yet — jot something down above.</p>
+
+    <div class="torn-edge"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
